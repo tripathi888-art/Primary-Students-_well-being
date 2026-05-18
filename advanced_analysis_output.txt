@@ -1,0 +1,489 @@
+  WB_Anxiety ~ Wellbeing r = -0.641  (negative — reverse-scored for CFA/SEM/Rasch)
+
+========================================================================
+SECTION 1:  HIERARCHICAL MULTIPLE REGRESSION
+========================================================================
+
+  N = 435 (listwise deletion)
+
+  Block                                      R²      ΔR²     ΔF                    p
+  --------------------------------------------------
+  Block 1: Demographics (Age, Gender, SES)   0.0033  0.0033  F(3,431)=0.480  p=0.6962
+  Block 2: + Context (5 vars)                0.0115  0.0082  F(5,426)=0.708  p=0.6180
+  Block 3: + Psych traits (4 vars)           0.6057  0.5942  F(4,422)=158.990  p=0.0000
+
+  Final model: Adj-R²=0.5945  F(12,422)=54.026  p<.001
+
+  Predictor                   b        SE       t        p       sig
+  --------------------------------------------------
+  const                       -0.0749  0.1560  -0.4799  0.6316  
+  Age                         -0.0021  0.0037  -0.5640  0.5731  
+  Gender_F                    -0.0020  0.0150  -0.1359  0.8919  
+  SES_num                     -0.0092  0.0119  -0.7681  0.4428  
+  TeacherSupport_num          -0.0042  0.0111  -0.3778  0.7058  
+  ParentalInvolv_num          +0.0204  0.0105  +1.9457  0.0523  
+  Extra_num                   +0.0000  0.0096  +0.0035  0.9972  
+  ScreenTime                  -0.0108  0.0052  -2.0798  0.0381  *
+  SleepHrs                    -0.0049  0.0075  -0.6558  0.5123  
+  Resilience                  +0.3096  0.0224  +13.7944  0.0000  ***
+  Grit                        +0.2110  0.0177  +11.9453  0.0000  ***
+  GrowthMindset               +0.2792  0.0216  +12.9503  0.0000  ***
+  Creativity                  +0.2240  0.0211  +10.6342  0.0000  ***
+
+  Standardised betas (Block 3):
+    Age                             beta* = -0.0174  
+    Gender_F                        beta* = -0.0042  
+    SES_num                         beta* = -0.0239  
+    TeacherSupport_num              beta* = -0.0119  
+    ParentalInvolv_num              beta* = +0.0602  
+    Extra_num                       beta* = +0.0001  
+    ScreenTime                      beta* = -0.0650  *
+    SleepHrs                        beta* = -0.0201  
+    Resilience                      beta* = +0.4283  ***
+    Grit                            beta* = +0.3677  ***
+    GrowthMindset                   beta* = +0.4022  ***
+    Creativity                      beta* = +0.3320  ***
+
+========================================================================
+SECTION 2:  MULTILEVEL MODELING  (Students nested in Grades, k=7)
+========================================================================
+  NOTE: 7 groups is below the recommended minimum (~20) for MLM;
+  variance components should be interpreted with caution.
+
+  Model 0 — Null model
+    Grand mean Wellbeing  = 3.1603
+    ANOVA F(6,493) = 1.1892  p = 0.3106
+    Between-grade MS = 0.066366   Within-grade MS = 0.055808
+    ICC = 0.0026  (0.26% of Wellbeing variance is between grades)
+    Interpretation: Negligible grade-level clustering
+
+  Model 1 — Random intercept + L1 predictors
+    AIC = -446.62  BIC = -396.04
+    Marginal  R² (fixed effects)     = 0.5908
+    Conditional R² (fixed + random)  = 0.5908
+
+  Fixed Effect                b        SE       z        p       sig
+  --------------------------------------------------
+  Intercept                   -0.027755  0.138743  -0.2000  0.8414  
+  Resilience                  +0.315433  0.019633  +16.0664  0.0000  ***
+  Grit                        +0.205984  0.016334  +12.6109  0.0000  ***
+  GrowthMindset               +0.276667  0.019829  +13.9529  0.0000  ***
+  Creativity                  +0.215968  0.016969  +12.7270  0.0000  ***
+  AcadPerf                    -0.000336  0.000480  -0.7010  0.4833  
+  ScreenTime                  -0.008413  0.004698  -1.7908  0.0733  
+  SleepHrs                    -0.004843  0.006191  -0.7822  0.4341  
+  SES_num                     -0.007911  0.009949  -0.7951  0.4266  
+  Gender_F                    -0.007526  0.013624  -0.5524  0.5807  
+  Random intercept SD = 0.00012
+  Residual SD         = 0.15114
+
+  Model 2 — Random slope for Resilience
+    AIC = -405.89  BIC = -367.96
+    LRT vs random-intercept-only: chi2(2) = -42.211  p = 1.0000
+    Random intercept SD = 0.1506
+    Random slope SD     = 0.1506
+    → Resilience slope does not vary significantly across grades
+
+========================================================================
+SECTION 3:  CONFIRMATORY FACTOR ANALYSIS  (semopy)
+========================================================================
+
+  IMPORTANT NOTE ON INTERNAL CONSISTENCY:
+  The trait subscale items (Resilience, Grit, etc.) show very low
+  inter-item correlations (alpha ~0.01-0.14). This is expected when
+  the dataset stores subscale AVERAGES (not raw Likert items) which
+  were generated independently. CFA results should be interpreted
+  accordingly. The Wellbeing subscale shows adequate consistency (a=0.59).
+
+  [Resilience (4 items)]  k=4  N=500
+  Indicator             lam*     SE       z        p        R2
+  --------------------------------------------------------------
+  Res_EmotReg           +0.568   nan     —      —     0.323
+  Res_Bounce            -0.049   1.597   -0.049  0.9613   0.002
+  Res_Adapt             -0.033   1.108   -0.048  0.9613   0.001
+  Res_ProbSolv          -0.025   0.902   -0.048  0.9615   0.001
+  Cronbach's alpha = 0.012   McDonald's omega = 0.110
+  Fit:  chi2(2)=0.930  p=0.6280  CFI=0.761  TLI=0.282  RMSEA=0.000  GFI=0.393  AIC=16.00  BIC=49.71
+  Verdict: CFI<0.90 poor | RMSEA<0.06 good
+
+  [Grit (3 items)]  k=3  N=500
+  NOTE: df=0 (just-identified model; fit indices not interpretable)
+  Indicator             lam*     SE       z        p        R2
+  --------------------------------------------------------------
+  Grit_Consist          +0.566   nan     —      —     0.320
+  Grit_Persev           -0.060   3.516   -0.025  0.9801   0.004
+  Grit_LongTerm         -0.019   1.407   -0.025  0.9801   0.000
+  Cronbach's alpha = -0.058   McDonald's omega = 0.134
+  Fit:  chi2(0)=0.086  p=nan  CFI=1.038  TLI=nan  RMSEA=inf  GFI=0.887  AIC=12.00  BIC=37.29
+  Verdict: CFI>0.95 good | RMSEA>0.08 poor
+
+  [Growth Mindset (4 items)]  k=4  N=500
+  Indicator             lam*     SE       z        p        R2
+  --------------------------------------------------------------
+  GM_Belief             +1.000   nan     —      —     1.000
+  GM_Embrace            +0.038   0.170   +0.227  0.8204   0.001
+  GM_Learn              -0.085   0.399   -0.234  0.8150   0.007
+  GM_Effort             +0.107   0.423   +0.235  0.8145   0.012
+  Cronbach's alpha = 0.044   McDonald's omega = 0.337
+  Fit:  chi2(2)=0.226  p=0.8933  CFI=1.409  TLI=2.226  RMSEA=0.000  GFI=0.978  AIC=16.00  BIC=49.72
+  Verdict: CFI>0.95 good | RMSEA<0.06 good
+
+  [Creativity (4 items)]  k=4  N=500
+  Indicator             lam*     SE       z        p        R2
+  --------------------------------------------------------------
+  Cr_Diverg             +1.000   nan     —      —     1.000
+  Cr_Open               -0.036   0.470   -0.073  0.9417   0.001
+  Cr_Imag               -0.027   0.327   -0.073  0.9419   0.001
+  Cr_Conf               +0.069   0.992   +0.073  0.9415   0.005
+  Cronbach's alpha = 0.142   McDonald's omega = 0.300
+  Fit:  chi2(2)=11.057  p=0.0040  CFI=-0.070  TLI=-2.211  RMSEA=0.095  GFI=0.235  AIC=15.96  BIC=49.67
+  Verdict: CFI<0.90 poor | RMSEA>0.08 poor
+
+  [Wellbeing (4 items; Anxiety reverse-scored)]  k=4  N=500
+  Indicator             lam*     SE       z        p        R2
+  --------------------------------------------------------------
+  WB_LifeSat            +0.575   nan     —      —     0.330
+  WB_Anxiety_R          +0.440   0.126   +6.028  0.0000   0.194
+  WB_SelfEff            +0.506   0.136   +6.420  0.0000   0.256
+  WB_Social             +0.552   0.143   +6.547  0.0000   0.305
+  Cronbach's alpha = 0.594   McDonald's omega = 0.596
+  Fit:  chi2(2)=4.495  p=0.1057  CFI=0.986  TLI=0.957  RMSEA=0.050  GFI=0.975  AIC=15.98  BIC=49.70
+  Verdict: CFI>0.95 good | RMSEA<0.06 good
+
+  [5-Factor Correlated CFA — all 19 sub-items]  N=500
+  Factor Indicator             lam*     R2
+  Res    Res_EmotReg           +0.053   0.003
+  Res    Res_Bounce            +0.037   0.001
+  Res    Res_Adapt             +0.047   0.002
+  Res    Res_ProbSolv          +0.048   0.002
+  Grit   Grit_Consist          +0.000   0.000
+  Grit   Grit_Persev           +0.000   0.000
+  Grit   Grit_LongTerm         +0.000   0.000
+  GM     GM_Belief             +0.098   0.010
+  GM     GM_Embrace            +0.126   0.016
+  GM     GM_Learn              +0.113   0.013
+  GM     GM_Effort             +0.086   0.007
+  Cr     Cr_Diverg             +0.200   0.040
+  Cr     Cr_Open               +0.203   0.041
+  Cr     Cr_Imag               +0.182   0.033
+  Cr     Cr_Conf               +0.213   0.045
+  WB     WB_LifeSat            +0.543   0.295
+  WB     WB_Anxiety_R          +0.491   0.241
+  WB     WB_SelfEff            +0.541   0.293
+  WB     WB_Social             +0.503   0.253
+
+  Factor correlations (phi):
+    Cr ~~ GM      phi = -0.281
+    Cr ~~ Grit    phi = -inf
+    Cr ~~ Res     phi = +1.422
+    Cr ~~ WB      phi = +1.083
+    GM ~~ Grit    phi = +inf
+    GM ~~ WB      phi = +2.574
+    Res ~~ GM      phi = +1.759
+    Res ~~ Grit    phi = -inf
+    Res ~~ WB      phi = +6.316
+    WB ~~ Grit    phi = +inf
+
+  Model fit:  chi2(142)=135.270  p=0.6429  CFI=1.011  TLI=1.014  RMSEA=0.000  GFI=0.823
+              AIC=95.46  BIC=297.76
+  Verdict: CFI>0.95 good | RMSEA<0.06 good
+
+========================================================================
+SECTION 4:  STRUCTURAL EQUATION MODELING  (semopy)
+========================================================================
+
+  N = 500
+
+  --- Measurement model (standardised loadings) ---
+  Res
+    =~ WB                    lam* = +5.265  SE=293.488  p=0.9677  
+  Grit
+    =~ WB                    lam* = -0.000  SE=33.210  p=0.8098  
+  GM
+    =~ WB                    lam* = -0.872  SE=311.813  p=0.9934  
+  Cr
+    =~ WB                    lam* = -5.798  SE=171.718  p=0.9611  
+  Res
+    =~ Res_EmotReg           lam* = +0.124  SE=nan  p=nan  
+    =~ Res_Bounce            lam* = +0.088  SE=0.140  p=0.0000  ***
+    =~ Res_Adapt             lam* = +0.110  SE=0.160  p=0.0000  ***
+    =~ Res_ProbSolv          lam* = +0.114  SE=0.176  p=0.0000  ***
+  Grit
+    =~ Grit_Consist          lam* = +0.000  SE=nan  p=nan  
+    =~ Grit_Persev           lam* = +0.000  SE=0.149  p=0.0000  ***
+    =~ Grit_LongTerm         lam* = +0.000  SE=0.208  p=0.0000  ***
+  GM
+    =~ GM_Belief             lam* = +0.099  SE=nan  p=nan  
+    =~ GM_Embrace            lam* = +0.125  SE=0.273  p=0.0000  ***
+    =~ GM_Learn              lam* = +0.112  SE=0.275  p=0.0000  ***
+    =~ GM_Effort             lam* = +0.086  SE=0.199  p=0.0001  ***
+  Cr
+    =~ Cr_Diverg             lam* = +0.194  SE=nan  p=nan  
+    =~ Cr_Open               lam* = +0.196  SE=0.244  p=0.0001  ***
+    =~ Cr_Imag               lam* = +0.175  SE=0.211  p=0.0002  ***
+    =~ Cr_Conf               lam* = +0.202  SE=0.274  p=0.0001  ***
+  WB
+    =~ WB_LifeSat            lam* = +0.542  SE=nan  p=nan  
+    =~ WB_Anxiety_R          lam* = +0.490  SE=0.095  p=0.0000  ***
+    =~ WB_SelfEff            lam* = +0.540  SE=0.097  p=0.0000  ***
+    =~ WB_Social             lam* = +0.503  SE=0.094  p=0.0000  ***
+
+  --- Structural paths (standardised) ---
+  WB <- Res         beta* = +5.265  SE=293.488  p=0.9677  
+    WARNING: |beta*|=5.27 — check model convergence
+  WB <- Grit        beta* = -0.000  SE=33.210  p=0.8098  
+  WB <- GM          beta* = -0.872  SE=311.813  p=0.9934  
+  WB <- Cr          beta* = -5.798  SE=171.718  p=0.9611  
+    WARNING: |beta*|=5.80 — check model convergence
+
+  --- Factor correlations ---
+  Cr ~~ GM      phi = -0.281
+  Cr ~~ Grit    phi = -inf
+  Cr ~~ Res     phi = +0.646
+  GM ~~ Grit    phi = +inf
+  Res ~~ GM      phi = +0.612
+  Res ~~ Grit    phi = -inf
+
+  Latent WB residual variance = 3.6981  =>  R2(WB) = -2.6981
+
+  Model fit:
+    chi2(142) = 135.724  p = 0.6324
+    CFI=1.011  TLI=1.013  RMSEA=0.000  GFI=0.823
+    AIC=95.46  BIC=297.76
+  Verdict: CFI>0.95 good | RMSEA<0.06 good
+
+========================================================================
+SECTION 5:  RASCH / IRT  (Graded Response Model, girth grm_mml)
+========================================================================
+  Subscale scores (continuous) rounded to 0-based integers per item.
+  GRM fit per construct + full 19-item pool.
+
+  [Resilience]  k=4  N=500  Cronbach's alpha = 0.012
+  Corrected item-total correlations:
+    Res_EmotReg               r_it = -0.030 <-- low
+    Res_Bounce                r_it = +0.008 <-- low
+    Res_Adapt                 r_it = +0.023 <-- low
+    Res_ProbSolv              r_it = +0.022 <-- low
+
+  GRM Item Parameters:
+  Item                      a(discrim)  Difficulty thresholds
+  Res_EmotReg               a=0.867     [-5.930  -2.382  +0.875  +4.052]
+  Res_Bounce                a=0.592     [-4.786  +0.058  +5.870]
+  Res_Adapt                 a=1.004     [-5.944  -2.532  +0.713  +3.991]
+  Res_ProbSolv              a=0.759     [-5.902  -1.931  +1.440  +5.358]
+
+  Person ability (theta):
+    M = 0.002  SD = 0.543  range [-1.382, 1.738]
+    Person Separation Reliability = 0.012  (low <0.70)
+    Model AIC = nan  BIC = nan
+
+  Wright map  (# = persons, item names = difficulty locations):
+    -1.58|-1.29  ###                 
+    -1.29|-1.00  ###########         
+    -1.00|-0.70  ###########################################  EmotReg, Adapt
+    -0.70|-0.41  #####################################################  
+    -0.41|-0.12  ###################################################################################  ProbSolv
+    -0.12|+0.18  ############################################################################################################  
+    +0.18|+0.47  ##########################################################################################################  Bounce
+    +0.47|+0.76  ####################################################  
+    +0.76|+1.06  #########################  
+    +1.06|+1.35  #############       
+    +1.35|+1.64  ##                  
+    +1.64|+1.94  #                   
+
+  [Grit]  k=3  N=500  Cronbach's alpha = -0.058
+  Corrected item-total correlations:
+    Grit_Consist              r_it = -0.031 <-- low
+    Grit_Persev               r_it = -0.032 <-- low
+    Grit_LongTerm             r_it = -0.017 <-- low
+
+  GRM Item Parameters:
+  Item                      a(discrim)  Difficulty thresholds
+  Grit_Consist              a=0.759     [-5.359  -1.575  +1.544  +5.928]
+  Grit_Persev               a=0.592     [-4.062  +1.225  +5.885]
+  Grit_LongTerm             a=0.621     [-5.576  -1.513  +1.823  +5.965]
+
+  Person ability (theta):
+    M = -0.001  SD = 0.454  range [-1.184, 1.265]
+    Person Separation Reliability = 0.000  (low <0.70)
+    Model AIC = nan  BIC = nan
+
+  Wright map  (# = persons, item names = difficulty locations):
+    -1.38|-1.15  ###                 
+    -1.15|-0.91  ##########          
+    -0.91|-0.67  ###########################  
+    -0.67|-0.43  #################################################  
+    -0.43|-0.20  #######################################  
+    -0.20|+0.04  ################################################################################################################################################################################  
+    +0.04|+0.28  #######################################################################  Consist, LongTerm
+    +0.28|+0.52  #################################################  
+    +0.52|+0.75  ############################################################  
+    +0.75|+0.99  ######              
+    +0.99|+1.23  ########            Persev
+    +1.23|+1.47  ##                  
+
+  [Growth Mindset]  k=4  N=500  Cronbach's alpha = 0.044
+  Corrected item-total correlations:
+    GM_Belief                 r_it = +0.025 <-- low
+    GM_Embrace                r_it = +0.037 <-- low
+    GM_Learn                  r_it = -0.040 <-- low
+    GM_Effort                 r_it = +0.065 <-- low
+
+  GRM Item Parameters:
+  Item                      a(discrim)  Difficulty thresholds
+  GM_Belief                 a=1.004     [-5.948  -3.082  -0.039  +3.082]
+  GM_Embrace                a=0.828     [-5.894  -2.243  +0.810  +5.373]
+  GM_Learn                  a=0.759     [-5.884  -1.931  +1.339  +4.931]
+  GM_Effort                 a=1.152     [-5.890  -2.671  +0.274  +3.309]
+
+  Person ability (theta):
+    M = 0.002  SD = 0.552  range [-1.660, 2.014]
+    Person Separation Reliability = 0.044  (low <0.70)
+    Model AIC = nan  BIC = nan
+
+  Wright map  (# = persons, item names = difficulty locations):
+    -1.86|-1.52  ###                 
+    -1.52|-1.18  ######              Belief, Effort
+    -1.18|-0.84  #########           
+    -0.84|-0.50  ########################################################################################  
+    -0.50|-0.16  ##################################################################################  Embrace, Learn
+    -0.16|+0.18  ###################################################################################################################################  
+    +0.18|+0.52  ######################################################################################  
+    +0.52|+0.86  #######################################################################  
+    +0.86|+1.20  #################   
+    +1.20|+1.53  ##                  
+    +1.53|+1.87  ####                
+    +1.87|+2.21  #                   
+
+  [Creativity]  k=4  N=500  Cronbach's alpha = 0.142
+  Corrected item-total correlations:
+    Cr_Diverg                 r_it = +0.008 <-- low
+    Cr_Open                   r_it = +0.052 <-- low
+    Cr_Imag                   r_it = +0.049 <-- low
+    Cr_Conf                   r_it = +0.159 <-- low
+
+  GRM Item Parameters:
+  Item                      a(discrim)  Difficulty thresholds
+  Cr_Diverg                 a=1.004     [-5.905  -2.042  +0.723  +3.783]
+  Cr_Open                   a=0.926     [-5.930  -2.770  +0.475  +3.843]
+  Cr_Imag                   a=0.523     [-5.895  -0.540  +5.419]
+  Cr_Conf                   a=0.759     [-5.933  -1.897  +1.240  +5.027]
+
+  Person ability (theta):
+    M = 0.001  SD = 0.549  range [-1.923, 1.449]
+    Person Separation Reliability = 0.142  (low <0.70)
+    Model AIC = nan  BIC = nan
+
+  Wright map  (# = persons, item names = difficulty locations):
+    -2.12|-1.81  #                   
+    -1.81|-1.49  #                   
+    -1.49|-1.18  ####                
+    -1.18|-0.87  #######################  Open
+    -0.87|-0.55  #########################################  Diverg
+    -0.55|-0.24  #########################################################################################  Imag, Conf
+    -0.24|+0.08  #############################################################################################################################  
+    +0.08|+0.39  ####################################################################################################  
+    +0.39|+0.71  #############################################################  
+    +0.71|+1.02  ##################################  
+    +1.02|+1.33  ################    
+    +1.33|+1.65  #####               
+
+  [Wellbeing]  k=4  N=500  Cronbach's alpha = 0.594
+  Corrected item-total correlations:
+    WB_LifeSat                r_it = +0.410
+    WB_Anxiety_R              r_it = +0.329
+    WB_SelfEff                r_it = +0.370
+    WB_Social                 r_it = +0.390
+
+  GRM Item Parameters:
+  Item                      a(discrim)  Difficulty thresholds
+  WB_LifeSat                a=1.170     [-4.070  +1.227]
+  WB_Anxiety_R              a=0.819     [-4.622  +2.110]
+  WB_SelfEff                a=1.004     [-5.991  +0.569]
+  WB_Social                 a=1.754     [-2.671  +1.562]
+
+  Person ability (theta):
+    M = -0.000  SD = 0.675  range [-1.968, 1.826]
+    Person Separation Reliability = 0.594  (low <0.70)
+    Model AIC = nan  BIC = nan
+
+  Wright map  (# = persons, item names = difficulty locations):
+    -2.91|-2.50                      SelfEff
+    -2.50|-2.09                      
+    -2.09|-1.68  ##                  
+    -1.68|-1.27  ############        LifeSat
+    -1.27|-0.85  ################    R
+    -0.85|-0.44  #####################################################################################################################################################################################  Social
+    -0.44|-0.03  ########################  
+    -0.03|+0.38  ###############################################################################################################################  
+    +0.38|+0.79  #####################################################################  
+    +0.79|+1.20  #######################################  
+    +1.20|+1.61  ########################  
+    +1.61|+2.03  ######              
+
+  [Full Scale (all 19)]  k=19  N=500  Cronbach's alpha = 0.396
+  Corrected item-total correlations:
+    Res_EmotReg               r_it = +0.075 <-- low
+    Res_Bounce                r_it = +0.025 <-- low
+    Res_Adapt                 r_it = +0.117 <-- low
+    Res_ProbSolv              r_it = +0.096 <-- low
+    Grit_Consist              r_it = +0.068 <-- low
+    Grit_Persev               r_it = +0.013 <-- low
+    Grit_LongTerm             r_it = +0.020 <-- low
+    GM_Belief                 r_it = -0.007 <-- low
+    GM_Embrace                r_it = +0.132 <-- low
+    GM_Learn                  r_it = +0.071 <-- low
+    GM_Effort                 r_it = +0.082 <-- low
+    Cr_Diverg                 r_it = +0.019 <-- low
+    Cr_Open                   r_it = +0.065 <-- low
+    Cr_Imag                   r_it = +0.070 <-- low
+    Cr_Conf                   r_it = +0.107 <-- low
+    WB_LifeSat                r_it = +0.531
+    WB_Anxiety_R              r_it = +0.461
+    WB_SelfEff                r_it = +0.532
+    WB_Social                 r_it = +0.500
+
+  GRM Item Parameters:
+  Item                      a(discrim)  Difficulty thresholds
+  Res_EmotReg               a=0.867     [-5.889  -2.382  +0.875  +4.053]
+  Res_Bounce                a=0.592     [-4.786  +0.058  +5.793]
+  Res_Adapt                 a=1.004     [-5.873  -2.532  +0.713  +3.991]
+  Res_ProbSolv              a=0.759     [-5.834  -1.931  +1.440  +5.359]
+  Grit_Consist              a=0.759     [-5.359  -1.575  +1.544  +5.862]
+  Grit_Persev               a=0.592     [-4.062  +1.225  +5.824]
+  Grit_LongTerm             a=0.621     [-5.576  -1.513  +1.823  +5.885]
+  GM_Belief                 a=1.004     [-5.899  -3.082  -0.039  +3.082]
+  GM_Embrace                a=0.827     [-5.835  -2.243  +0.810  +5.373]
+  GM_Learn                  a=0.759     [-5.836  -1.931  +1.339  +4.932]
+  GM_Effort                 a=1.151     [-5.833  -2.671  +0.274  +3.309]
+  Cr_Diverg                 a=1.004     [-5.816  -2.042  +0.723  +3.783]
+  Cr_Open                   a=0.926     [-5.880  -2.770  +0.475  +3.844]
+  Cr_Imag                   a=0.523     [-5.832  -0.540  +5.419]
+  Cr_Conf                   a=0.759     [-5.841  -1.897  +1.240  +5.027]
+  WB_LifeSat                a=1.535     [-3.386  +1.047]
+  WB_Anxiety_R              a=1.358     [-3.156  +1.485]
+  WB_SelfEff                a=1.570     [-4.278  +0.434]
+  WB_Social                 a=1.652     [-2.758  +1.608]
+
+  Person ability (theta):
+    M = 0.021  SD = 0.612  range [-1.812, 1.984]
+    Person Separation Reliability = 0.396  (low <0.70)
+    Model AIC = nan  BIC = nan
+
+  Wright map  (# = persons, item names = difficulty locations):
+    -2.12|-1.76  #                   SelfEff
+    -1.76|-1.40  ###                 Belief
+    -1.40|-1.05  #############       Effort, Open, LifeSat
+    -1.05|-0.69  ############################################  EmotReg, Adapt, Diverg, R
+    -0.69|-0.33  #######################################################################################  Embrace, Learn, Conf, Social
+    -0.33|+0.03  #################################################################################################################  ProbSolv, Imag
+    +0.03|+0.39  ###################################################################################################  Bounce, Consist, LongTerm
+    +0.39|+0.75  #############################################################################  
+    +0.75|+1.11  ##################################  Persev
+    +1.11|+1.47  ##########################  
+    +1.47|+1.82  ##                  
+    +1.82|+2.18  #                   
+
+========================================================================
+DONE — output saved to: c:\Users\tripa\OneDrive\Desktop\advanced_analysis_output.txt
+========================================================================
